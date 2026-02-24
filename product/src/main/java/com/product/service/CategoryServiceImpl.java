@@ -12,37 +12,45 @@ import com.product.repository.CategoryRepository;
 
 @Service
 public class CategoryServiceImpl implements CategoryService {
-	
-	
+
 	@Autowired
 	private CategoryRepository categoryRepository;
 
 	@Override
 	public CategoryDTO createCategory(CategoryDTO categoryDTO) {
-		
-		Category category=CategoryMapper.toEntity(categoryDTO);
-		category=categoryRepository.save(category);
+
+		Category category = CategoryMapper.toEntity(categoryDTO);
+		category = categoryRepository.save(category);
 		return CategoryMapper.toDTO(category);
 	}
 
 	@Override
 	public List<CategoryDTO> getAllCategories() {
-		return null;
+		return categoryRepository.findAll().stream().map(CategoryMapper::toDTO).toList();
 	}
 
 	@Override
 	public CategoryDTO getCategoryById(Long id) {
-		return null;
+
+		Category category = categoryRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Category not found with id:" + id));
+		return CategoryMapper.toDTO(category);
 	}
 
 	@Override
 	public CategoryDTO updateCategory(Long id, CategoryDTO categoryDTO) {
-		return null;
+		Category category = categoryRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Category not found with id:" + id));
+		category.setName(categoryDTO.getName());
+		category = categoryRepository.save(category);
+		return CategoryMapper.toDTO(category);
 	}
 
 	@Override
 	public void deleteCategory(Long id) {
-
+		Category category = categoryRepository.findById(id)
+				.orElseThrow(() -> new RuntimeException("Category not found with id:" + id));
+		categoryRepository.delete(category);
 	}
 
 }
