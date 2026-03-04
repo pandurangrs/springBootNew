@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import com.product.dto.ProductDTO;
 import com.product.entity.Category;
 import com.product.entity.Product;
+import com.product.exception.CategoryNotFoundException;
 import com.product.mapper.ProductMapper;
 import com.product.repository.CategoryRepository;
 import com.product.repository.ProductRepository;
@@ -25,7 +26,7 @@ public class ProductServiceImpl implements ProductService {
 	public ProductDTO createProduct(ProductDTO productDTO) {
 
 		Category category = categoryRepository.findById(productDTO.getCategoryId())
-				.orElseThrow(() -> new RuntimeException("Category not found with id: " + productDTO.getCategoryId()));
+				.orElseThrow(() -> new CategoryNotFoundException("Category not found with id: " + productDTO.getCategoryId()));
 
 		// Convert DTO to entity
 		Product product = ProductMapper.toEntity(productDTO, category);
