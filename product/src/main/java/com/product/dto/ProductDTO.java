@@ -1,9 +1,11 @@
 package com.product.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+@Schema(name="Product",description = "Its holds the product details with its category")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor

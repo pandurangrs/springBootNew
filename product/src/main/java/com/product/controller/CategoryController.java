@@ -16,7 +16,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.product.dto.CategoryDTO;
 import com.product.service.CategoryService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
+
+@Tag(name = "Category Controller", description = "CREATE | READ | UPDATE | DELETE for Category REST API")
 
 @RestController
 @RequestMapping("/api/categories")
@@ -26,6 +31,8 @@ public class CategoryController {
 	private final CategoryService categoryService;
 
 	// create category
+	@ApiResponse(responseCode = "201", description = "Category created successfully")
+	@Operation(summary = "Create a new category", description = "Create a new category with the provided details")
 	@PostMapping("category")
 	public ResponseEntity<CategoryDTO> createCategory(@RequestBody CategoryDTO categoryDTO) {
 		CategoryDTO categoryDto = categoryService.createCategory(categoryDTO);
@@ -33,6 +40,7 @@ public class CategoryController {
 	}
 
 	// get categories
+	@Operation(summary = "Get all categories", description = "Get a list of all categories")
 	@GetMapping("category")
 	public ResponseEntity<List<CategoryDTO>> getAllCategories() {
 		List<CategoryDTO> categories = categoryService.getAllCategories();
@@ -40,6 +48,7 @@ public class CategoryController {
 	}
 
 	// get category by id
+	@Operation(summary = "Get category by ID", description = "Get a category by its unique ID")
 	@GetMapping("category/{id}")
 	public ResponseEntity<CategoryDTO> getCategoryById(@PathVariable Long id) {
 		CategoryDTO categoryDto = categoryService.getCategoryById(id);
@@ -47,6 +56,7 @@ public class CategoryController {
 	}
 
 	// update category
+	@Operation(summary = "Update category by ID", description = "Update an existing category by its unique ID")
 	@PutMapping("category/{id}")
 	public ResponseEntity<CategoryDTO> updateCategory(@PathVariable Long id, @RequestBody CategoryDTO categoryDTO) {
 		CategoryDTO categoryDto = categoryService.updateCategory(id, categoryDTO);
@@ -54,6 +64,7 @@ public class CategoryController {
 	}
 
 	// delete category by id
+	@Operation(summary = "Delete category by ID", description = "Delete an existing category by its unique ID")
 	@DeleteMapping("category/{id}")
 	public ResponseEntity<String> deleteCategory(@PathVariable Long id) {
 		categoryService.deleteCategory(id);

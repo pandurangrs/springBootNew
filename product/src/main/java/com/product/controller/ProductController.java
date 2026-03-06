@@ -16,8 +16,13 @@ import org.springframework.web.bind.annotation.RestController;
 import com.product.dto.ProductDTO;
 import com.product.service.ProductService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 
+
+@Tag(name = "Product Controller", description = "CREATE | READ | UPDATE | DELETE for product REST API")
 @RestController
 @RequestMapping("/api/products/")
 @AllArgsConstructor
@@ -26,6 +31,8 @@ public class ProductController {
 	private final ProductService productService;
 
 	// create product
+	@ApiResponse(responseCode = "201", description = "Product created successfully")
+	@Operation(summary = "Create a new product", description = "Create a new product with the provided details")
 	@PostMapping("product")
 	public ResponseEntity<ProductDTO> createProduct(@RequestBody ProductDTO productDTO) {
 		ProductDTO createdProduct = productService.createProduct(productDTO);
@@ -33,6 +40,7 @@ public class ProductController {
 	}
 
 	// get products
+	@Operation(summary = "Get all products", description = "Get a list of all products")
 	@GetMapping()
 	public ResponseEntity<List<ProductDTO>> getAllProducts() {
 		List<ProductDTO> products = productService.getAllProducts();
@@ -40,6 +48,7 @@ public class ProductController {
 	}
 
 	// get product by id
+	@Operation(summary = "Get product by ID", description = "Get a product by its unique ID")
 	@GetMapping("product/{id}")
 	public ResponseEntity<ProductDTO> getProductById(@PathVariable Long id) {
 		ProductDTO product = productService.getProductById(id);
@@ -47,6 +56,7 @@ public class ProductController {
 	}
 
 	// update product
+	@Operation(summary = "Update product by ID", description = "Update an existing product by its unique ID")
 	@PutMapping("product/{id}")
 	public ResponseEntity<ProductDTO> updateProduct(@PathVariable Long id, @RequestBody ProductDTO productDTO) {
 		ProductDTO updatedProduct = productService.updateProduct(id, productDTO);
@@ -54,6 +64,7 @@ public class ProductController {
 	}
 
 	// delete product by id
+	@Operation(summary = "Delete product by ID", description = "Delete an existing product by its unique ID")
 	@DeleteMapping("product/{id}")
 	public ResponseEntity<String> deleteProductById(@PathVariable Long id) {
 		productService.deleteProductById(id);
