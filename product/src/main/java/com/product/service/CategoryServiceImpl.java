@@ -13,9 +13,10 @@ import com.product.mapper.CategoryMapper;
 import com.product.repository.CategoryRepository;
 
 @Service
+
 public class CategoryServiceImpl implements CategoryService {
 
-//	@Autowired
+	@Autowired
 	private CategoryRepository categoryRepository;
 
 	@Override

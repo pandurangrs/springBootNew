@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,9 +32,10 @@ public class ProductController {
 	private final ProductService productService;
 
 	// create product
+	@PreAuthorize("hasAuthority('ROLE_SELLER')")
 	@ApiResponse(responseCode = "201", description = "Product created successfully")
 	@Operation(summary = "Create a new product", description = "Create a new product with the provided details")
-	@PostMapping("product")
+	@PostMapping("product") 
 	public ResponseEntity<ProductDTO> createProduct(@RequestBody ProductDTO productDTO) {
 		ProductDTO createdProduct = productService.createProduct(productDTO);
 		return new ResponseEntity<>(createdProduct, HttpStatus.CREATED);
@@ -64,6 +66,7 @@ public class ProductController {
 	}
 
 	// delete product by id
+	@PreAuthorize("hasAuthority('ROLE_SELLER')")
 	@Operation(summary = "Delete product by ID", description = "Delete an existing product by its unique ID")
 	@DeleteMapping("product/{id}")
 	public ResponseEntity<String> deleteProductById(@PathVariable Long id) {

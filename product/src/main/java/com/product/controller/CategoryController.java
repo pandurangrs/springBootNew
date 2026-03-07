@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,6 +32,7 @@ public class CategoryController {
 	private final CategoryService categoryService;
 
 	// create category
+	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
 	@ApiResponse(responseCode = "201", description = "Category created successfully")
 	@Operation(summary = "Create a new category", description = "Create a new category with the provided details")
 	@PostMapping("category")
@@ -64,6 +66,7 @@ public class CategoryController {
 	}
 
 	// delete category by id
+	@PreAuthorize("hasAuthority('ROLE_ADMIN')")
 	@Operation(summary = "Delete category by ID", description = "Delete an existing category by its unique ID")
 	@DeleteMapping("category/{id}")
 	public ResponseEntity<String> deleteCategory(@PathVariable Long id) {
