@@ -29,10 +29,10 @@ public class GlobalExceptionHandler {
 		return new ResponseEntity<>(exceptionDTO, HttpStatus.NOT_FOUND);
 	}
 
-	@ExceptionHandler(Exception.class)
-	public ResponseEntity<ExceptionDTO> handleGlobalException(Exception ex, WebRequest webRequest) {
-		ExceptionDTO exceptionDTO = new ExceptionDTO(webRequest.getDescription(false), HttpStatus.INTERNAL_SERVER_ERROR,
-				ex.getMessage(), LocalDateTime.now());
-		return new ResponseEntity<>(exceptionDTO, HttpStatus.INTERNAL_SERVER_ERROR);
-	}
+//	@ExceptionHandler(Exception.class)
+//	public ResponseEntity<ExceptionDTO> handleGlobalException(Exception ex, WebRequest webRequest) {
+//		ExceptionDTO exceptionDTO = new ExceptionDTO(webRequest.getDescription(false), HttpStatus.INTERNAL_SERVER_ERROR,
+//				ex.getMessage(), LocalDateTime.now());
+//		return new ResponseEntity<>(exceptionDTO, HttpStatus.INTERNAL_SERVER_ERROR);
+//	}
 }

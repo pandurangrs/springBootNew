@@ -1,20 +1,15 @@
 package com.product.service;
 
-import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.product.entity.User;
 import com.product.repository.UserRepository;
-import com.product.security.UserPrinciple;
 
 @Service
-public class MyUserDetailsServiceImpl implements MyUserDetailsService,UserDetailsService {
+public class MyUserDetailsServiceImpl implements MyUserDetailsService {
+//public class MyUserDetailsServiceImpl implements MyUserDetailsService,UserDetailsService {
 
 	@Autowired
 	private UserRepository userRepository;
@@ -25,14 +20,16 @@ public class MyUserDetailsServiceImpl implements MyUserDetailsService,UserDetail
 		return userRepository.save(user);
 	}
 
-	@Override
-	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-		Optional<User> user=userRepository.findByUserName(username);
-		if(user.isEmpty()) {
-			throw new UsernameNotFoundException("User not found with username: "+username);			
-		} 
-		return new UserPrinciple(user.get());
-	}
+
+//	@Override
+//	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+//
+//		Optional<User> user=userRepository.findByUserName(username);
+//		if(user.isEmpty()) {
+//			throw new UsernameNotFoundException("User not found with username: "+username);			
+//		} 
+//		return new UserPrinciple(user.get());
+//	}
 
 }
