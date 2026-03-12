@@ -1,0 +1,51 @@
+<!-- <configuration>
+
+	appender name="Console" class="ch.qos.logback.core.ConsoleAppender">
+        <Encoder>
+            <Pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} -
+                %msg%n</Pattern>
+        </Encoder>
+
+	Appender
+	<Appender name="File" class="ch.qos.logback.core.FileAppender">
+		<File>logs/app.log</File>
+		<Encoder>
+			<Pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} -
+				%msg%n</Pattern>
+		</Encoder>
+	</Appender>
+	
+	Root Logger
+		<Root level="info">
+        <AppenderRef ref="File" />
+        </Root>
+</configuration> -->
+
+
+<configuration>
+
+    <appender name="Console" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File Appender -->
+    <appender name="File" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/app.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/app.%d{yyyy-MM-dd-HHmm}.log</fileNamePattern>
+            <maxHistory>30</maxHistory>
+            </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Root Logger -->
+    <root level="info">
+        <appender-ref ref="Console"/>
+        <appender-ref ref="File"/>
+    </root>
+
+</configuration>
