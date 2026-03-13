@@ -38,7 +38,7 @@ public class SecurityConfig {
 
 		http.csrf(csrf -> csrf.disable()).authorizeHttpRequests(request -> {
 			request.requestMatchers("/users/register","/users/login").permitAll();
-			request.requestMatchers(HttpMethod.GET, "/api/**").permitAll();
+			request.requestMatchers(HttpMethod.GET, "/**").permitAll();
 			request.anyRequest().authenticated();
 
 		})
