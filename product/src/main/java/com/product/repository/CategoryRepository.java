@@ -11,5 +11,7 @@ import com.product.entity.Category;
 public interface CategoryRepository extends JpaRepository<Category, Long> {
 
 	Optional<Category> findByName(String name);
+	
+	void deleteByName(String name);
 
 }

@@ -66,6 +66,12 @@ It allows your application to validate JWT tokens sent by clients.-->
       <artifactId>spring-boot-h2console</artifactId>
     </dependency>-->
     
+    <dependency>
+    <groupId>com.h2database</groupId>
+    <artifactId>h2</artifactId>
+    <scope>test</scope>
+    </dependency>
+    
    <dependency>
       <groupId>org.springdoc</groupId>
       <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
